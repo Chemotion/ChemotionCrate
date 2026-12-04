@@ -381,6 +381,20 @@ def test_reaction_record():
     assert rec.materials["reactants"] == [] and rec.materials["products"] == []
 
 
+@pytest.mark.parametrize("raw, iso", [
+    ("17/11/2026 18:45:00", "2026-11-17T18:45:00"),  # day > 12: the old client parsed nothing
+    ("05/11/2026 10:00:00", "2026-11-05T10:00:00"),  # day <= 12: the old client swapped day and month
+])
+def test_a_reaction_time_is_read_day_first_as_the_eln_writes_it(raw, iso):
+    # What chemotion-api before 402.0.2 made of it: None, or the month-first misreading.
+    misread = None if raw.startswith("17") else datetime(2026, 5, 11, 10, 0)
+    reaction = FakeElement(5, name="Ox", properties={"timestamp_start": misread, "timestamp_stop": None},
+                           json_data={"timestamp_start": raw, "timestamp_stop": ""},
+                           starting_materials=[], reactants=[], products=[], solvents=[])
+    rec = _extract(FakeCollection(1, "R", reaction=[reaction])).elements[0]
+    assert (rec.timestamp_start, rec.timestamp_stop) == (iso, None)
+
+
 def test_reaction_role_list_failure_is_tolerated():
     class _Reaction(FakeElement):
         @property
