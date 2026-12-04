@@ -1,5 +1,12 @@
 # Changelog
 
+## 402.1.0 — unreleased
+
+Built on chemotion-api 402.0.2 (pin moved from 402.0.0).
+
+- A reaction's start and stop times are read day first, as the ELN writes them. 402.0.0 left out a time whose day was above 12 and swapped day and month in one whose day was up to 12 (Chemotion/ChemotionAPI#72).
+- chemotion-api 402.0.2 also lists samples and the other built-in element types on an ELN whose element-class list omits them (Chemotion/ChemotionAPI#71); with 402.0.0 such an export recorded every collection's samples as not retrieved.
+
 ## 402.0.0 — 2026-11-25
 
 First version, built on chemotion-api 402.0.0 for the ELN v4.0.2 line (verified against ELN v4.0.2). The version names the ELN line; the exact chemotion-api release is the pin (see "Versions" in the README).
