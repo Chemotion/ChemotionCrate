@@ -2,7 +2,7 @@
 
 Export a [Chemotion ELN](https://chemotion.net) collection as an `.eln` file, and read such files back.
 
-An `.eln` file is a ZIP holding an [RO-Crate 1.2](https://w3id.org/ro/crate/1.2) that follows [TheELNFileFormat](https://github.com/TheELNConsortium/TheELNFileFormat) profile `1.2+20260923`. Samples and reactions are typed with [chem-dcat-ap](https://github.com/nfdi-de/chem-dcat-ap). The exporter talks to the ELN only through its REST API, via the [`chemotion-api`](https://github.com/Chemotion/ChemotionAPI) client (== 402.0.0).
+An `.eln` file is a ZIP holding an [RO-Crate 1.2](https://w3id.org/ro/crate/1.2) that follows [TheELNFileFormat](https://github.com/TheELNConsortium/TheELNFileFormat) profile `1.2+20260923`. Samples and reactions are typed with [chem-dcat-ap](https://github.com/nfdi-de/chem-dcat-ap). The exporter talks to the ELN only through its REST API, via the [`chemotion-api`](https://github.com/Chemotion/ChemotionAPI) client (== 402.0.2).
 
 Documentation: <https://chemotioncrate.readthedocs.io>
 
@@ -17,15 +17,15 @@ Requires Python 3.14. Verified against Chemotion ELN v4.0.2.
 
 ## Versions
 
-chemotion-crate's version names the ELN line it is built for; the rest is its own. `402.0.0` reads:
+chemotion-crate's version names the ELN line it is built for; the rest is its own. `402.1.0` reads:
 
 | Part | Here | Meaning |
 |---|---|---|
 | first | `402` | the ELN line, shared with chemotion-api: ELN v4.0.2 (chemotion-api 402.x) |
-| second | `0` | chemotion-crate's own minor release: additions, and every move to another chemotion-api release |
+| second | `1` | chemotion-crate's own minor release: additions, and every move to another chemotion-api release |
 | third | `0` | chemotion-crate's own patch release: fixes |
 
-chemotion-api is pinned exactly in the package's dependencies (`chemotion-api==402.0.0` here), so a new chemotion-api release means a new chemotion-crate release, at least a minor one; the changelog names the pin of each release, and every exported `.eln` records the chemotion-api version that made it. A new ELN line starts a new first number.
+chemotion-api is pinned exactly in the package's dependencies (`chemotion-api==402.0.2` here), so a new chemotion-api release means a new chemotion-crate release, at least a minor one; the changelog names the pin of each release, and every exported `.eln` records the chemotion-api version that made it. A new ELN line starts a new first number.
 
 ## Quick start
 

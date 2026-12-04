@@ -569,6 +569,29 @@ def _sample_record(elem: Any, host: str | None) -> ElementRecord:
     return rec
 
 
+#: How the ELN writes a reaction's start and stop: day first (``toLocaleString('en-GB')`` in
+#: ``ReactionDetailsDuration.js`` at v4.0.2).
+_ELN_REACTION_TIME = "%d/%m/%Y %H:%M:%S"
+
+
+def _reaction_time(raw: Mapping, props: Any, field: str) -> str | None:
+    """A reaction's start or stop as ISO 8601, read from the string the ELN sent.
+
+    chemotion-api before 402.0.2 parsed it month first: a day above 12 gave no value, a day up
+    to 12 swapped day and month. The raw string is read day first; a value the client already
+    gives as a datetime is used only when the raw one is not in the ELN's format.
+    """
+    value = raw.get(field)
+    if _is_withheld(value, field):
+        return None
+    if isinstance(value, str) and value.strip():
+        try:
+            return datetime.strptime(value.strip(), _ELN_REACTION_TIME).isoformat()
+        except ValueError:
+            pass
+    return _iso(props.get(field), field)
+
+
 def _reaction_record(elem: Any, host: str | None) -> ElementRecord:
     rec = _base_record(elem, "reaction", host)
     props = elem.properties if elem.properties is not None else {}
@@ -593,8 +616,8 @@ def _reaction_record(elem: Any, host: str | None) -> ElementRecord:
                         if _has_data(value.get("value")) and value.get("unit") else None)
     else:
         rec.duration = _str(duration, "duration")
-    rec.timestamp_start = _iso(props.get("timestamp_start"), "timestamp_start")
-    rec.timestamp_stop = _iso(props.get("timestamp_stop"), "timestamp_stop")
+    rec.timestamp_start = _reaction_time(raw, props, "timestamp_start")
+    rec.timestamp_stop = _reaction_time(raw, props, "timestamp_stop")
     rec.yield_percent = _float(props.get("yield"), "yield")
     rec.temperature = plain(props.get("temperature"), "temperature") or {}
     rec.status = _str(props.get("status"), "status")
