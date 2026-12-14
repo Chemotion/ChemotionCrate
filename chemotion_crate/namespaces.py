@@ -38,10 +38,6 @@ SHADOWING_PREFIXES = ("schema", "sdo", "linkml", "ex", "dcterms")
 #: same context dictionary. ``_`` is for OBO-style prefixes (``…/obo/CHMO_``).
 NAMESPACE_TERMINATORS = ("/", "#", ":", "_")
 
-#: JSON-LD's gen-delims. A context entry is usable as a CURIE prefix only if its IRI ends in one;
-#: otherwise ``CHEBI:59999`` is read as an absolute IRI with scheme ``CHEBI``.
-_JSONLD_GEN_DELIMS = (":", "/", "?", "#", "[", "]", "@")
-
 
 def crate_namespaces(schemaview: Any = None) -> dict[str, str]:
     """The prefix map for the crate, from chem-dcat-ap's merged ``SchemaView``."""
@@ -61,11 +57,11 @@ def crate_namespaces(schemaview: Any = None) -> dict[str, str]:
 def context_namespaces(namespaces: dict[str, str]) -> dict[str, Any]:
     """Render the prefix map as a JSON-LD ``@context`` needs it.
 
-    OBO-style namespaces end in ``_``, which is not a gen-delim, so they are declared as
+    OBO-style namespaces end in ``_``, which is not a gen-delim, so curies declares them as
     ``{"@id": …, "@prefix": true}`` (JSON-LD 1.1) to make expansion work; the rest stay plain.
+    Two prefixes on one namespace are both declared.
     """
-    return {prefix: (iri if iri.endswith(_JSONLD_GEN_DELIMS) else {"@id": iri, "@prefix": True})
-            for prefix, iri in namespaces.items()}
+    return curies.get_jsonld_context(_converter(namespaces), include_synonyms=True)
 
 
 def prefixes_of_context(context: dict) -> dict[str, str]:
