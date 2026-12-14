@@ -577,7 +577,7 @@ _ELN_REACTION_TIME = "%d/%m/%Y %H:%M:%S"
 def _reaction_time(raw: Mapping, props: Any, field: str) -> str | None:
     """A reaction's start or stop as ISO 8601, read from the string the ELN sent.
 
-    chemotion-api before 402.0.2 parsed it month first: a day above 12 gave no value, a day up
+    chemotion-api before 402.1.0 parsed it month first: a day above 12 gave no value, a day up
     to 12 swapped day and month. The raw string is read day first; a value the client already
     gives as a datetime is used only when the raw one is not in the ELN's format.
     """

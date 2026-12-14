@@ -204,7 +204,7 @@ wheels = [
 
 [[package]]
 name = "chemotion-api"
-version = "402.0.0"
+version = "402.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -216,14 +216,14 @@ dependencies = [
     { name = "pyyaml" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f4/23/e67756d7de466dae323d787005178dda1b11559464e400690bb653649c1d/chemotion_api-402.0.0.tar.gz", hash = "sha256:ce6159ede622ded03b10a533e8b2cda28c8b04f083df2eaaa3fb762c2b1d5d79", size = 1192436, upload-time = "2026-11-25T05:29:37.756Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2e/a0/d70c0ba61749be14f7e9d778c895d0c25c71a96e6ccc89b8d6027d210009/chemotion_api-402.1.0.tar.gz", hash = "sha256:9d4721d7f23e9508a4c79bb047dd624df03488f101b1deeb4dc710161afdf4cb", size = 1554207, upload-time = "2026-12-08T20:13:19.51Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cc/66/b9a428d2d3651b3fad471b41a00b0fd98d1d1d153ff1151bbbc0e32538dc/chemotion_api-402.0.0-py3-none-any.whl", hash = "sha256:54423c1c0bc88cbd65d57f18a64b239e9637ddeb8210411b415ef817a6910a27", size = 363008, upload-time = "2026-11-25T05:29:35.904Z" },
+    { url = "https://files.pythonhosted.org/packages/96/76/e9b22b529d4f21f6a1febc415d2930257740f0c4df105f9b22cedc817809/chemotion_api-402.1.0-py3-none-any.whl", hash = "sha256:f9891ccce23a3a446c6551f5566fbb00ce9f7254ee7c9376d00a21fcc0ae19e3", size = 553362, upload-time = "2026-12-08T20:13:17.911Z" },
 ]
 
 [[package]]
 name = "chemotion-crate"
-version = "402.0.0"
+version = "402.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "anyascii" },
@@ -262,7 +262,7 @@ docs = [
 requires-dist = [
     { name = "anyascii", specifier = ">=0.3.3" },
     { name = "chem-dcat-ap", specifier = ">=0.1.0rc4,<0.2.0" },
-    { name = "chemotion-api", specifier = "==402.0.0" },
+    { name = "chemotion-api", specifier = "==402.1.0" },
     { name = "curies", specifier = ">=0.10" },
     { name = "dcat-ap-plus", specifier = ">=0.1.0rc4,<0.2.0" },
     { name = "idutils", specifier = ">=1.4" },
